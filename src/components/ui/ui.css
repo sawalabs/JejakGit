@@ -1,0 +1,352 @@
+/* ============================================================================
+   JejakGit Reusable UI Components Styles
+   Flat 2D aesthetic — strictly consumes tokens from src/styles/tokens.css
+   ============================================================================ */
+
+/* Button */
+.jg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-ui);
+  font-weight: var(--weight-semibold);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  user-select: none;
+  box-shadow: none;
+  background-image: none;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease,
+    opacity 120ms ease;
+}
+
+.jg-btn:focus-visible {
+  outline: 1.5px solid var(--accent-primary);
+  outline-offset: 1px;
+}
+
+.jg-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.jg-btn-xs {
+  height: var(--ctrl-h-xs, 24px);
+  padding: 0 8px;
+  font-size: 11px;
+  border-radius: var(--radius-md);
+}
+
+.jg-btn-sm {
+  height: var(--ctrl-h-sm, 28px);
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.jg-btn-md {
+  height: var(--ctrl-h-md, 32px);
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.jg-btn-icon.jg-btn-xs { width: var(--ctrl-h-xs, 24px); padding: 0; }
+.jg-btn-icon.jg-btn-sm { width: var(--ctrl-h-sm, 28px); padding: 0; }
+.jg-btn-icon.jg-btn-md { width: var(--ctrl-h-md, 32px); padding: 0; }
+
+.jg-btn-primary {
+  background: var(--accent-primary-muted);
+  border-color: var(--accent-primary);
+  color: #FFFFFF;
+}
+
+.jg-btn-primary:hover:not(:disabled) {
+  background: var(--accent-primary);
+  color: var(--bg-base);
+}
+
+.jg-btn-secondary {
+  background: var(--bg-elevated);
+  border-color: var(--border-default);
+  color: var(--text-primary);
+}
+
+.jg-btn-secondary:hover:not(:disabled) {
+  background: var(--border-subtle);
+}
+
+.jg-btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-secondary);
+}
+
+.jg-btn-ghost:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.jg-btn-danger {
+  background: var(--accent-danger-fill);
+  border-color: var(--accent-danger);
+  color: #FFFFFF;
+}
+
+.jg-btn-danger:hover:not(:disabled) {
+  background: var(--accent-danger-hover);
+}
+
+.jg-btn-incoming {
+  background: var(--accent-incoming-soft);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: var(--accent-incoming);
+}
+
+.jg-btn-incoming:hover:not(:disabled) {
+  background: rgba(56, 189, 248, 0.22);
+}
+
+.jg-btn-spin {
+  animation: jg-spin 0.8s linear infinite;
+}
+
+@keyframes jg-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Card */
+.jg-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+}
+
+.jg-card-surface { background: var(--bg-surface); }
+.jg-card-elevated { background: var(--bg-elevated); }
+.jg-card-pad-none { padding: 0; }
+.jg-card-pad-sm { padding: var(--space-3); }
+.jg-card-pad-md { padding: var(--space-4); }
+.jg-card-pad-lg { padding: var(--space-6); }
+
+/* Modal */
+@keyframes jg-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes jg-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.jg-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 120);
+  background: var(--backdrop-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  animation: jg-backdrop-in 120ms ease-out;
+}
+
+.jg-modal-panel {
+  width: min(var(--modal-w-sm, 420px), 92vw);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  box-shadow: none;
+  animation: jg-modal-in 120ms ease-out;
+}
+
+.jg-modal-hdr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-ui);
+  font-size: 14.5px;
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+}
+
+.jg-modal-body {
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+}
+
+.jg-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+/* Badge */
+.jg-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: var(--badge-h, 20px);
+  padding: 0 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.jg-badge-neutral {
+  background: var(--bg-surface);
+  border-color: var(--border-default);
+  color: var(--text-secondary);
+}
+
+.jg-badge-emerald {
+  background: var(--accent-soft);
+  border-color: var(--border-selected-row);
+  color: var(--accent-primary-hover);
+}
+
+.jg-badge-incoming {
+  background: var(--accent-incoming-soft);
+  border-color: color-mix(in srgb, var(--accent-incoming) 35%, transparent);
+  color: var(--accent-incoming);
+}
+
+.jg-badge-warning {
+  background: var(--accent-warning-soft);
+  border-color: color-mix(in srgb, var(--accent-warning) 35%, transparent);
+  color: var(--accent-warning);
+}
+
+.jg-badge-danger {
+  background: var(--accent-danger-soft);
+  border-color: var(--error-border);
+  color: var(--error-text);
+}
+
+/* Input & Select */
+.jg-input-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  transition: border-color 120ms ease;
+}
+
+.jg-input-wrap:focus-within {
+  border-color: var(--accent-primary);
+  outline: 1px solid var(--accent-primary);
+}
+
+.jg-input-sm { height: var(--ctrl-h-sm, 28px); }
+.jg-input-md { height: var(--ctrl-h-md, 32px); }
+
+.jg-select {
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
+  padding: 0 10px;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  outline: none;
+  transition: border-color 120ms ease;
+}
+
+.jg-select:focus {
+  border-color: var(--accent-primary);
+  outline: 1px solid var(--accent-primary);
+}
+
+.jg-select-sm { height: var(--ctrl-h-sm, 28px); font-size: 12px; }
+.jg-select-md { height: var(--ctrl-h-md, 32px); font-size: 13px; }
+
+.jg-input-field {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+}
+
+.jg-input-field::placeholder {
+  color: var(--text-muted);
+}
+
+/* SegmentedControl */
+.jg-seg {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: var(--radius-md);
+  background: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+}
+
+.jg-seg-sm { height: var(--ctrl-h-sm, 28px); }
+.jg-seg-md { height: var(--ctrl-h-md, 32px); }
+
+.jg-seg-btn {
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-ui);
+  font-weight: var(--weight-semibold);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.jg-seg-btn:focus-visible {
+  outline: 1.5px solid var(--accent-primary);
+  outline-offset: 1px;
+}
+
+.jg-seg-sm .jg-seg-btn {
+  font-size: 12px;
+  padding: 0 10px;
+}
+
+.jg-seg-md .jg-seg-btn {
+  font-size: 13px;
+  padding: 0 12px;
+}
+
+.jg-seg-btn.active {
+  background: var(--border-subtle);
+  color: var(--text-primary);
+}

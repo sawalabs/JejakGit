@@ -1,0 +1,227 @@
+/* ============================================================================
+   JejakGit Centralized Design Tokens (Single Source of Truth)
+   Flat 2D modern IDE aesthetic (Obsidian Emerald default + theme presets)
+   ============================================================================ */
+
+:root,
+:root[data-theme='obsidian-emerald'] {
+  /* Core Surfaces */
+  --bg-base: #090C0C;
+  --bg-surface: #0D1110;
+  --bg-elevated: #131817;
+  --bg-input: #090C0C;
+  --bg-hover: rgba(236, 243, 240, 0.05);
+  --bg-selected-row: rgba(16, 185, 129, 0.12);
+  --backdrop-modal: rgba(9, 12, 12, 0.72);
+
+  /* Borders */
+  --border-subtle: #19211F;
+  --border-default: #26322F;
+  --border-selected-row: rgba(16, 185, 129, 0.36);
+
+  /* Accents */
+  --accent-primary: #10B981;
+  --accent-primary-hover: #34D399;
+  --accent-primary-muted: #059669;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --accent-current: #10B981;
+  --accent-current-soft: rgba(16, 185, 129, 0.14);
+  --accent-incoming: #38BDF8;
+  --accent-incoming-soft: rgba(56, 189, 248, 0.14);
+  --accent-warning: #F59E0B;
+  --accent-warning-soft: rgba(245, 158, 11, 0.14);
+  --accent-danger: #EF4444;
+  --accent-danger-fill: #DC2626;
+  --accent-danger-hover: #B91C1C;
+  --accent-danger-soft: rgba(239, 68, 68, 0.12);
+
+  /* Diff & Conflict Line Tokens */
+  --diff-add-bg: rgba(34, 197, 94, 0.14);
+  --diff-add-text: #86EFAC;
+  --diff-del-bg: rgba(239, 68, 68, 0.16);
+  --diff-del-text: #FCA5A5;
+
+  /* Text Hierarchy */
+  --text-primary: #ECF3F0;
+  --text-secondary: #95A8A1;
+  --text-muted: #5D7069;
+
+  /* Legacy / Workspace Semantic Aliases */
+  --bg-frame: var(--bg-base);
+  --bg-canvas: var(--bg-surface);
+  --bg-subheader: var(--bg-elevated);
+  --bg-graph: var(--bg-surface);
+  --bg-sidebar: var(--bg-elevated);
+  --border-hairline: rgba(226, 240, 235, 0.08);
+  --border-hairline-solid: var(--border-subtle);
+  --border-input: var(--border-default);
+  --accent-text: var(--accent-primary-hover);
+  --accent-brand: var(--accent-primary);
+  --accent-brand-hover: var(--accent-primary-hover);
+  --cta-emerald: var(--accent-primary);
+  --cta-emerald-hover: var(--accent-primary-muted);
+  --error-text: #FCA5A5;
+  --error-icon: var(--accent-danger);
+  --error-bg: rgba(239, 68, 68, 0.10);
+  --error-border: rgba(239, 68, 68, 0.35);
+
+  /* Graph Lane Palette */
+  --accent-cyan: #38BDF8;
+  --accent-sky: #0EA5E9;
+  --accent-purple: #A78BFA;
+  --accent-pink: #F472B6;
+  --accent-red: #EF4444;
+  --accent-orange: #FB923C;
+  --accent-amber: #F59E0B;
+  --accent-teal: #2DD4BF;
+  --accent-green: #10B981;
+
+  /* Scrollbars */
+  --scroll-thumb: #2A3632;
+  --scroll-thumb-hover: #3B4C47;
+
+  /* Typography */
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-code: 20px;
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  /* Radii, Control Scale & Motion */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --ctrl-h-xs: 24px;
+  --ctrl-h-sm: 28px;
+  --ctrl-h-md: 32px;
+  --badge-h: 20px;
+  --modal-w-sm: 420px;
+  --modal-w-md: 560px;
+  --modal-w-lg: 820px;
+  --z-popover: 60;
+  --z-modal: 120;
+  --transition-fast: 120ms ease;
+  --row-height: 32px;
+}
+
+/* Preset 2: Warm Graphite Amber (switch via data-theme="warm-graphite-amber") */
+:root[data-theme='warm-graphite-amber'] {
+  --bg-base: #0F0E0D;
+  --bg-surface: #141311;
+  --bg-elevated: #1B1A17;
+  --bg-input: #12110F;
+  --bg-hover: rgba(255, 244, 224, 0.055);
+  --bg-selected-row: rgba(245, 158, 11, 0.13);
+  --backdrop-modal: rgba(15, 14, 13, 0.74);
+
+  --border-subtle: #26231F;
+  --border-default: #36322C;
+  --border-selected-row: rgba(245, 158, 11, 0.38);
+
+  --accent-primary: #F59E0B;
+  --accent-primary-hover: #FBBF24;
+  --accent-primary-muted: #D97706;
+  --accent-soft: rgba(245, 158, 11, 0.14);
+
+  --text-primary: #F5F2EB;
+  --text-secondary: #A8A295;
+  --text-muted: #6E695E;
+
+  --scroll-thumb: #38332C;
+  --scroll-thumb-hover: #4C453B;
+}
+
+/* Preset 3: Slate Indigo — Low Eye-Strain Neutral Cool Charcoal (switch via data-theme="slate-indigo") */
+:root[data-theme='slate-indigo'] {
+  /* Core Surfaces (Neutral Cool Charcoal) */
+  --bg-base: #14161A;
+  --bg-surface: #191C22;
+  --bg-elevated: #20242C;
+  --bg-input: #14161A;
+  --bg-hover: rgba(216, 222, 233, 0.05);
+  --bg-selected-row: rgba(91, 141, 239, 0.13);
+  --backdrop-modal: rgba(20, 22, 26, 0.74);
+
+  /* Borders */
+  --border-subtle: #262B35;
+  --border-default: #323846;
+  --border-selected-row: rgba(91, 141, 239, 0.38);
+
+  /* Muted Steel Indigo / Sage Teal Accents */
+  --accent-primary: #5B8DEF;
+  --accent-primary-hover: #749FF3;
+  --accent-primary-muted: #4A78D4;
+  --accent-soft: rgba(91, 141, 239, 0.14);
+  --accent-current: #4BA89C;
+  --accent-current-soft: rgba(75, 168, 156, 0.12);
+  --accent-incoming: #689BF2;
+  --accent-incoming-soft: rgba(104, 155, 242, 0.12);
+  --accent-warning: #D49A4A;
+  --accent-warning-soft: rgba(212, 154, 74, 0.10);
+  --accent-danger: #D96B6B;
+  --accent-danger-fill: #B85252;
+  --accent-danger-hover: #9E4343;
+  --accent-danger-soft: rgba(217, 107, 107, 0.12);
+
+  /* Diff & Conflict Line Tokens */
+  --diff-add-bg: rgba(75, 168, 156, 0.12);
+  --diff-add-text: #8CD3C9;
+  --diff-del-bg: rgba(217, 107, 107, 0.12);
+  --diff-del-text: #E9A3A3;
+
+  /* Soft High-Readability Text */
+  --text-primary: #D8DEE9;
+  --text-secondary: #9AA4B2;
+  --text-muted: #6B7380;
+
+  /* Legacy / Workspace Aliases */
+  --bg-frame: var(--bg-base);
+  --bg-canvas: var(--bg-surface);
+  --bg-subheader: var(--bg-elevated);
+  --bg-graph: var(--bg-surface);
+  --bg-sidebar: var(--bg-elevated);
+  --border-hairline: rgba(216, 222, 233, 0.08);
+  --border-hairline-solid: var(--border-subtle);
+  --border-input: var(--border-default);
+  --accent-text: #749FF3;
+  --accent-brand: var(--accent-primary);
+  --accent-brand-hover: var(--accent-primary-hover);
+  --cta-emerald: var(--accent-current);
+  --cta-emerald-hover: #3D8E84;
+  --error-text: #E9A3A3;
+  --error-icon: var(--accent-danger);
+  --error-bg: rgba(217, 107, 107, 0.12);
+  --error-border: rgba(217, 107, 107, 0.35);
+
+  /* Scrollbars */
+  --scroll-thumb: #2D3340;
+  --scroll-thumb-hover: #3D4556;
+}
+
+/* Preset 4: Floating Bento (ready-to-fill theme preset skeleton) */
+:root[data-theme='floating-bento'] {
+  --bg-base: #090C0C;
+  --bg-surface: #0E1312;
+  --bg-elevated: #141A18;
+  --border-subtle: #1D2724;
+  --border-default: #293632;
+  --radius-lg: 12px;
+}

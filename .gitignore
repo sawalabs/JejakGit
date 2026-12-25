@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dist-electron/
+release/
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+
+# AI Agent & Skill Markdowns
+AGENTS.md
+.cursorrules
+.github/copilot-instructions.md
+.agent/
+.agents/
+**/SKILL.md
