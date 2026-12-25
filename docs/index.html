@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JejakGit — Clean-Room, Low Eye-Strain Desktop Git Client</title>
+  <meta name="description" content="Track every commit trail across multiple repositories with a virtualized commit graph, 3-way conflict resolver, line-level staging, Multi-Stack Workspaces, Integrated Terminal, and AI commit generation." />
+  <link rel="icon" type="image/svg+xml" href="./assets/jejakgit-icon.svg" />
+  <style>
+    :root {
+      --bg-base: #14161A;
+      --bg-surface: #191C22;
+      --bg-elevated: #20242C;
+      --bg-hover: #272C36;
+      --border: #2B313C;
+      --border-strong: #394150;
+      --text-primary: #E6EAF0;
+      --text-secondary: #A6B0BF;
+      --text-muted: #768194;
+      --accent: #5B8DEF;
+      --accent-hover: #6E9BF2;
+      --teal: #4BA89C;
+      --amber: #D9A441;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      --font-mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(20, 22, 26, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .navbar-inner {
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(91, 141, 239, 0.14);
+      border: 1px solid rgba(91, 141, 239, 0.28);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: #0E1117;
+      font-weight: 600;
+      font-size: 13px;
+      transition: background 140ms ease;
+    }
+    .nav-cta:hover { background: var(--accent-hover); }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 48px;
+      text-align: center;
+      background: radial-gradient(700px 320px at 50% 0%, rgba(91, 141, 239, 0.12), transparent 70%);
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      margin-bottom: 20px;
+    }
+    .hero-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      max-width: 820px;
+      margin: 0 auto 18px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      max-width: 660px;
+      margin: 0 auto 28px;
+      font-size: 16.5px;
+      color: var(--text-secondary);
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 20px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 140ms ease, border-color 140ms ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0E1117;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--bg-elevated);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+    .btn-secondary:hover { background: var(--bg-hover); }
+    .hero-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Interactive Screenshot Showcase */
+    .showcase {
+      padding: 20px 0 64px;
+    }
+    .showcase-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .tab-btn:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+    .tab-btn.active {
+      background: rgba(91, 141, 239, 0.16);
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+    .showcase-frame {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    }
+    .showcase-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .showcase-caption {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 56px 0;
+      border-top: 1px solid var(--border);
+    }
+    .section-header {
+      margin-bottom: 32px;
+    }
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+    .section-header h2 {
+      font-size: clamp(24px, 3vw, 32px);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .section-header p {
+      color: var(--text-secondary);
+      max-width: 640px;
+      font-size: 15px;
+    }
+
+    /* Feature Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+    .card-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .card h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+    .card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .card li {
+      font-size: 13px;
+      color: var(--text-muted);
+      padding-left: 14px;
+      position: relative;
+    }
+    .card li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--teal);
+    }
+
+    /* Themes strip */
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .theme-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .swatches {
+      display: flex;
+      gap: 6px;
+    }
+    .swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+    }
+    .footer-links a:hover { color: var(--text-primary); }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: var(--bg-elevated);
+      padding: 1px 6px;
+      border-radius: 4px;
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 960px) {
+      .grid, .themes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .grid, .themes-grid { grid-template-columns: 1fr; }
+      .hero { padding: 48px 0 32px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#" class="brand">
+        <img src="./assets/jejakgit-icon.svg" alt="JejakGit Logo" width="26" height="26" />
+        <span>JejakGit</span>
+        <span class="brand-tag">v0.1.0-alpha</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#showcase">Preview</a>
+        <a href="#features">Features</a>
+        <a href="#themes">Themes</a>
+        <a href="https://github.com/sawalabs/JejakGit" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+      <a class="nav-cta" href="https://github.com/sawalabs/JejakGit/releases" target="_blank" rel="noreferrer">
+        Download
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-pill">
+          <span class="dot"></span>
+          <span>Clean-Room Electron + TypeScript Desktop Git Client by <strong>sawalabs</strong></span>
+        </div>
+        <h1>Track every commit trail with <span>zero eye strain</span></h1>
+        <p>
+          A fast, low-glare Git GUI for multi-repo workflows — featuring a virtualized commit graph,
+          3-way merge conflict resolver, line-level staging, Multi-Stack Workspaces, Integrated Terminal, and AI commit generation.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/sawalabs/JejakGit/releases" target="_blank" rel="noreferrer">
+            Download Latest Release
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/sawalabs/JejakGit" target="_blank" rel="noreferrer">
+            View Source on GitHub
+          </a>
+        </div>
+        <div class="hero-meta">
+          Windows x64 NSIS Installer &bull; SHA-256 Verified Updater &bull; OS-Encrypted Host Tokens
+        </div>
+      </div>
+    </section>
+
+    <section id="showcase" class="showcase">
+      <div class="container">
+        <div class="showcase-tabs" role="tablist" aria-label="JejakGit Screenshots">
+          <button class="tab-btn active" data-img="./screenshots/commit-graph.png" data-caption="Virtualized Commit Graph (5,000+ commits) & Slate Indigo low eye-strain theme">Commit Graph</button>
+          <button class="tab-btn" data-img="./screenshots/changes-diff.png" data-caption="Working Changes & Hunk/Line-Level Diff Inspector with CRLF/LF preservation">Changes &amp; Line Staging</button>
+          <button class="tab-btn" data-img="./screenshots/conflict-resolver.png" data-caption="3-Column Synchronized Merge Conflict Resolver with curved SVG ribbons & minimap">3-Way Conflict Resolver</button>
+          <button class="tab-btn" data-img="./screenshots/integrated-terminal.png" data-caption="Built-in multi-tab @xterm/xterm Integrated Terminal (PowerShell, Git Bash, CMD, Zsh, Bash)">Integrated Terminal</button>
+          <button class="tab-btn" data-img="./screenshots/settings-profiles.png" data-caption="Git Identity Profiles per Tab Group with ~/.ssh/ key auto-detection & email mismatch guard">Profiles &amp; SSH Keys</button>
+        </div>
+        <div class="showcase-frame">
+          <img id="showcase-img" src="./screenshots/commit-graph.png" alt="JejakGit Screenshot" />
+        </div>
+        <p id="showcase-caption" class="showcase-caption">
+          Virtualized Commit Graph (5,000+ commits) &amp; Slate Indigo low eye-strain theme
+        </p>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Capabilities</div>
+          <h2>Everything you need for daily Git &amp; multi-repo workflows</h2>
+          <p>Built from the ground up for speed, safety, and keyboard-first ergonomics across single or multi-stack repositories.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <span class="card-badge">Workspaces &amp; Tabs</span>
+            <h3>Multi-Repo Tabs &amp; Workspaces</h3>
+            <p>Keep multiple repositories organized without losing context or mixing identities.</p>
+            <ul>
+              <li>Isolated per-tab runtime state &amp; pinned tabs</li>
+              <li>Collapsible Tab Groups with batch Fetch/Pull/Refresh</li>
+              <li>Multi-Stack Workspaces via Scan Parent Folder</li>
+              <li>Quick switch via <code>Ctrl+Alt+1..9</code></li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="card-badge">Graph &amp; Navigation</span>
+            <h3>Virtualized Commit Graph</h3>
+            <p>Smoothly navigate 5,000+ commits with viewport-sliced SVG rendering.</p>
+            <ul>
+              <li>Configurable row density (28px / 32px / 36px)</li>
+              <li>Live <code>// WIP</code> node for working changes</li>
+              <li>Decoupled history &amp; sidebar ref filters</li>
+              <li>Git Worktrees quick view (list, add, remove)</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="card-badge">Working Tree</span>
+            <h3>Line &amp; Hunk-Level Staging</h3>
+            <p>Stage, unstage, or discard exact lines and hunks without leaving the diff view.</p>
+            <ul>
+              <li>Low-RAM <code>fs.watch</code> &amp; NUL-delimited status parser</li>
+              <li><code>Click</code> / <code>Shift+Click</code> line staging in Unified Diff</li>
+              <li>Partial Apply Stash (<code>Apply File</code> / <code>Apply Hunk</code>)</li>
+              <li>Right-click <code>.gitignore</code> rules with Undo toast</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="card-badge">Conflict Safety</span>
+            <h3>3-Way Conflict Resolver</h3>
+            <p>Resolve complex merges visually with synchronized columns and safe recovery.</p>
+            <ul>
+              <li>3-column view with curved SVG ribbons &amp; minimap</li>
+              <li><code>Visual | Raw</code> modes, <code>Show Base</code>, &amp; <code>Ctrl+F</code> search</li>
+              <li>Active Operation Banner (Merge, Rebase, Cherry-pick)</li>
+              <li>Reflog recovery panel for lost commits</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="card-badge">AI &amp; History Rewrite</span>
+            <h3>AI Commit, Rebase &amp; Undo</h3>
+            <p>Draft clear commit messages and rewrite history with automatic safety nets.</p>
+            <ul>
+              <li>AI Commit via API Models, MCP Servers, or Commit Skill</li>
+              <li>Commit Prefix Guard (regex + quick-prepend)</li>
+              <li>Interactive Rebase &amp; Edit Message (Preserve Merges)</li>
+              <li>Quick <code>Undo Last Commit</code> with remote-push check</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="card-badge">Terminal &amp; Hosts</span>
+            <h3>Terminal, Palette &amp; Host PRs</h3>
+            <p>Stay inside one window for CLI tasks, Pull Requests, CI status, and external tools.</p>
+            <ul>
+              <li>Multi-tab Integrated Terminal (<code>Ctrl+`</code>)</li>
+              <li>Command Palette (<code>Ctrl+K</code>) &amp; Quick Open (<code>Ctrl+P</code>)</li>
+              <li>GitHub, GitLab, Gitea &amp; Bitbucket 1-Click Auto-Connect</li>
+              <li>In-app Create PR, CI dots &amp; searchable Clone picker</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="themes" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Design System</div>
+          <h2>Low eye-strain themes for long coding sessions</h2>
+          <p>Centralized design tokens in <code>src/styles/tokens.css</code> with three tuned dark presets, adjustable diff font size, and custom Welcome backgrounds.</p>
+        </div>
+
+        <div class="themes-grid">
+          <div class="theme-card">
+            <div>
+              <strong>Slate Indigo</strong>
+              <div style="font-size: 12.5px; color: var(--text-muted);">Default cool charcoal</div>
+            </div>
+            <div class="swatches">
+              <span class="swatch" style="background:#14161A"></span>
+              <span class="swatch" style="background:#5B8DEF"></span>
+              <span class="swatch" style="background:#4BA89C"></span>
+            </div>
+          </div>
+          <div class="theme-card">
+            <div>
+              <strong>Obsidian Emerald</strong>
+              <div style="font-size: 12.5px; color: var(--text-muted);">Deep obsidian + emerald</div>
+            </div>
+            <div class="swatches">
+              <span class="swatch" style="background:#0F1412"></span>
+              <span class="swatch" style="background:#34D399"></span>
+              <span class="swatch" style="background:#60A5FA"></span>
+            </div>
+          </div>
+          <div class="theme-card">
+            <div>
+              <strong>Warm Graphite Amber</strong>
+              <div style="font-size: 12.5px; color: var(--text-muted);">Warm graphite + amber</div>
+            </div>
+            <div class="swatches">
+              <span class="swatch" style="background:#171513"></span>
+              <span class="swatch" style="background:#E0A146"></span>
+              <span class="swatch" style="background:#6AB09E"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 <strong>sawalabs</strong> &mdash; JejakGit Desktop Git Client</div>
+      <div class="footer-links">
+        <a href="https://github.com/sawalabs/JejakGit" target="_blank" rel="noreferrer">Repository</a>
+        <a href="https://github.com/sawalabs/JejakGit/releases" target="_blank" rel="noreferrer">Releases</a>
+        <a href="https://github.com/sawalabs/JejakGit/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">Changelog</a>
+        <a href="https://github.com/sawalabs/JejakGit/blob/main/docs/FEATURES.md" target="_blank" rel="noreferrer">Docs</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    const img = document.getElementById('showcase-img');
+    const caption = document.getElementById('showcase-caption');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        img.src = btn.dataset.img;
+        caption.textContent = btn.dataset.caption;
+      });
+    });
+  </script>
+</body>
+</html>
